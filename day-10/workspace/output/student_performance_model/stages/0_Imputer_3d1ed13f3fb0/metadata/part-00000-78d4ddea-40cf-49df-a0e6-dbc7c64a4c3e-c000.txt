@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.ImputerModel","timestamp":1798445773730,"sparkVersion":"4.3.0","uid":"Imputer_3d1ed13f3fb0","paramMap":{"inputCols":["previous_score"],"outputCols":["previous_score_imputed"],"strategy":"median"},"defaultParamMap":{"missingValue":"NaN","outputCol":"Imputer_3d1ed13f3fb0__output","relativeError":0.001,"strategy":"mean"}}

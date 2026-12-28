@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1798439306155,"sparkVersion":"4.3.0","uid":"StringIndexer_c72fa8f60cd5","paramMap":{"handleInvalid":"keep","inputCol":"internet_service","outputCol":"internet_idx"},"defaultParamMap":{"handleInvalid":"error","outputCol":"StringIndexer_c72fa8f60cd5__output","stringOrderType":"frequencyDesc"}}

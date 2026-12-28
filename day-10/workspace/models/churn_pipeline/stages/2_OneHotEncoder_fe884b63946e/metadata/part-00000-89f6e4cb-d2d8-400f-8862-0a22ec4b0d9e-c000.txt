@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.OneHotEncoderModel","timestamp":1798439307207,"sparkVersion":"4.3.0","uid":"OneHotEncoder_fe884b63946e","paramMap":{"inputCols":["contract_idx","internet_idx"],"outputCols":["contract_vec","internet_vec"]},"defaultParamMap":{"dropLast":true,"handleInvalid":"error","outputCol":"OneHotEncoder_fe884b63946e__output"}}

@@ -96,5 +96,18 @@ AI-COMPUTE-PLATFORMS/
     ├── Self-Study/
     │   └── Day_08_Reading_Material.pdf                # Day 08 reading material
     └── workspace/                                     # Day 8 Dockerfile, Compose, submit.sh & ex01–ex03 streaming labs
+├── day-9/
+│   └── Examples/                                      # Minimal FastAPI + Pydantic examples & requirements.txt
+└── day-10/
+    ├── Assignment/
+    │   ├── Day_10_Assignment.pdf                      # Day 10 MLlib assignment brief
+    │   ├── data/                                      # training_data.csv (80 rows) & test_data.csv (20 rows)
+    │   └── solutions/
+    │       ├── Day_10_Assignment_Report.md            # Verified CrossValidator metrics & predictions
+    │       ├── assignment_student_performance.py      # Imputer + OHE + CV Pipeline + vector_to_array CSV
+    │       └── output/                                # Saved student_performance_model & test_predictions CSV
+    ├── Self-Study/
+    │   └── Day_10_Reading_Material.pdf                # Day 10 reading material
+    └── workspace/                                     # Low-config Spark 4.3 + OpenBLAS Compose & ex01 churn pipeline
 ```
 
