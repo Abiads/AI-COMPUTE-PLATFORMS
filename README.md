@@ -97,7 +97,12 @@ AI-COMPUTE-PLATFORMS/
     │   └── Day_08_Reading_Material.pdf                # Day 08 reading material
     └── workspace/                                     # Day 8 Dockerfile, Compose, submit.sh & ex01–ex03 streaming labs
 ├── day-9/
-│   └── Examples/                                      # Minimal FastAPI + Pydantic examples & requirements.txt
+│   ├── Assignment/
+│   │   ├── Day_09_Assignment.pdf                      # Day 09 MLlib & FastAPI assignment brief
+│   │   └── solutions/                                 # q1–q3 MLlib scripts, ex05 FastAPI /model-info server & data
+│   ├── Examples/                                      # Minimal FastAPI + Pydantic examples & requirements.txt
+│   └── Self-Study/
+│       └── Day_09_Reading_Material.pdf                # Day 09 reading material
 └── day-10/
     ├── Assignment/
     │   ├── Day_10_Assignment.pdf                      # Day 10 MLlib assignment brief
@@ -109,5 +114,19 @@ AI-COMPUTE-PLATFORMS/
     ├── Self-Study/
     │   └── Day_10_Reading_Material.pdf                # Day 10 reading material
     └── workspace/                                     # Low-config Spark 4.3 + OpenBLAS Compose & ex01 churn pipeline
+├── day-11/
+│   ├── Assignment/
+│   │   ├── Day_11_Assignment.pdf                      # Day 11 Git & GitHub assignment brief
+│   │   └── solutions/                                 # Levels 1–5 walkthrough, train_model.py, .gitignore & README
+│   ├── Self-Study/
+│   │   └── Day_11_Reading_Material.pdf                # Day 11 reading material
+│   ├── Git_and_GitHub_Notes.md                        # Git internals (.git/), commands & GitHub CLI notes
+│   └── Git_and_GitHub_Notes.pdf                       # Day 11 Git & GitHub 4-page PDF with diagrams
+├── day-12/
+│   ├── CAPSTONE_PROJECT.pdf                           # SmartChurn AI Capstone specification
+│   ├── lab-setup/                                     # Jenkins controller + Java/Python/Node agents Compose
+│   └── smartchurn-ai/                                 # Full low-config React + FastAPI + Kafka + Spark + Jenkinsfile
+└── day-13/
+    └── Self-study/                                    # Kubernetes Minikube tutorial & lab guide PDFs
 ```
 

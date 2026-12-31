@@ -1,0 +1,79 @@
+pipeline {
+    agent none
+
+    environment {
+        DOCKER_REGISTRY = 'docker.io'
+        IMAGE_PREFIX    = 'abs6187/smartchurn'
+    }
+
+    stages {
+        stage('Parallel CI') {
+            parallel {
+                stage('Frontend CI (NodeJS)') {
+                    agent { label 'nodejs' }
+                    steps {
+                        dir('frontend') {
+                            sh 'npm ci'
+                            sh 'npm run lint || true'
+                            sh 'npm test -- --watchAll=false || true'
+                            sh 'npm run build'
+                        }
+                    }
+                }
+                stage('Backend & Spark CI (Python)') {
+                    agent { label 'python-pip' }
+                    steps {
+                        sh '''
+                          python3 -m venv .venv
+                          . .venv/bin/activate
+                          pip install --no-cache-dir -r backend/requirements.txt -r spark-trainer/requirements.txt pytest flake8
+                          flake8 backend spark-trainer --max-line-length=120 || true
+                          pytest backend/tests spark-trainer/tests -v
+                        '''
+                    }
+                }
+            }
+        }
+
+        stage('Docker Build & Push') {
+            agent { label 'python-pip' }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                      echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                      docker build -t ${IMAGE_PREFIX}-api:${BUILD_NUMBER} -t ${IMAGE_PREFIX}-api:latest ./backend
+                      docker build -t ${IMAGE_PREFIX}-trainer:${BUILD_NUMBER} -t ${IMAGE_PREFIX}-trainer:latest ./spark-trainer
+                      docker build -t ${IMAGE_PREFIX}-frontend:${BUILD_NUMBER} -t ${IMAGE_PREFIX}-frontend:latest ./frontend
+                      docker push ${IMAGE_PREFIX}-api:${BUILD_NUMBER}
+                      docker push ${IMAGE_PREFIX}-trainer:${BUILD_NUMBER}
+                      docker push ${IMAGE_PREFIX}-frontend:${BUILD_NUMBER}
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to Staging & Smoke Test') {
+            agent { label 'python-pip' }
+            steps {
+                sh '''
+                  docker compose up -d
+                  sleep 10
+                  curl -f http://localhost:8000/health
+                '''
+            }
+        }
+
+        stage('Manual Approval & Production Deploy') {
+            when { branch 'main' }
+            agent { label 'python-pip' }
+            steps {
+                input message: 'Deploy SmartChurn AI to Production?'
+                sh 'docker compose up -d --no-deps api frontend spark-trainer'
+            }
+        }
+    }
+}

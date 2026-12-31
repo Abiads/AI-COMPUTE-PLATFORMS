@@ -1,0 +1,11 @@
+{
+  "model_type": "LogisticRegression",
+  "feature_names": [
+    "tenure_months",
+    "monthly_charges",
+    "total_charges",
+    "support_calls"
+  ],
+  "intercept": -1.25,
+  "weights": [-0.085, 0.042, -0.0005, 0.68]
+}

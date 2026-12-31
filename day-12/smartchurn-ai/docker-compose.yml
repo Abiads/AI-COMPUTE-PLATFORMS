@@ -1,0 +1,87 @@
+# SmartChurn AI — Low-Config Full Stack (tuned for 4 GB WSL2 / 2-CPU host)
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: smartchurn-kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:29092,PLAINTEXT_HOST://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx256m"
+    networks:
+      - smartchurn-net
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartchurn-api
+    hostname: api
+    depends_on:
+      - kafka
+    ports:
+      - "8000:8000"
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - DATA_DIR=/data
+      - MODELS_DIR=/models
+    volumes:
+      - shared_data:/data
+      - shared_models:/models
+    networks:
+      - smartchurn-net
+
+  spark-trainer:
+    build:
+      context: ./spark-trainer
+      dockerfile: Dockerfile
+    container_name: smartchurn-spark-trainer
+    hostname: spark-trainer
+    depends_on:
+      - kafka
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - DATA_DIR=/data
+      - MODELS_DIR=/models
+      - SPARK_LOCAL_CORES=1
+      - SPARK_DRIVER_MEMORY=512m
+    volumes:
+      - shared_data:/data
+      - shared_models:/models
+    networks:
+      - smartchurn-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartchurn-frontend
+    hostname: frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+    networks:
+      - smartchurn-net
+
+volumes:
+  shared_data:
+  shared_models:
+
+networks:
+  smartchurn-net:
+    driver: bridge

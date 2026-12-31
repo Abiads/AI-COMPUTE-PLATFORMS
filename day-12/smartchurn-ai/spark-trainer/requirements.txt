@@ -1,0 +1,5 @@
+pyspark==4.3.0
+kafka-python-ng
+numpy
+pandas
+pyarrow
