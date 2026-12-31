@@ -1,0 +1,92 @@
+services:
+  jenkins-controller:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins-controller
+    hostname: jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - jenkins-net
+    environment:
+      - TZ=UTC
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
+
+  agent-java:
+    build:
+      context: ./agents/java
+      dockerfile: Dockerfile
+    image: jenkins-agent-java-maven:latest
+    container_name: agent-java
+    hostname: agent-java
+    restart: unless-stopped
+    depends_on:
+      - jenkins-controller
+    environment:
+      - JENKINS_AGENT_SSH_PUBKEY=${JENKINS_AGENT_SSH_PUBKEY:?Set JENKINS_AGENT_SSH_PUBKEY in .env}
+    volumes:
+      - agent_java_work:/home/jenkins/agent
+      - maven_repo:/home/jenkins/.m2
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:-0}"
+    networks:
+      - jenkins-net
+
+  agent-python:
+    build:
+      context: ./agents/python
+      dockerfile: Dockerfile
+    image: jenkins-agent-python-pip:latest
+    container_name: agent-python
+    hostname: agent-python
+    restart: unless-stopped
+    depends_on:
+      - jenkins-controller
+    environment:
+      - JENKINS_AGENT_SSH_PUBKEY=${JENKINS_AGENT_SSH_PUBKEY:?Set JENKINS_AGENT_SSH_PUBKEY in .env}
+    volumes:
+      - agent_python_work:/home/jenkins/agent
+      - pip_cache:/home/jenkins/.cache/pip
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:-0}"
+    networks:
+      - jenkins-net
+
+  agent-node:
+    build:
+      context: ./agents/node
+      dockerfile: Dockerfile
+    image: jenkins-agent-nodejs:latest
+    container_name: agent-node
+    hostname: agent-node
+    restart: unless-stopped
+    depends_on:
+      - jenkins-controller
+    environment:
+      - JENKINS_AGENT_SSH_PUBKEY=${JENKINS_AGENT_SSH_PUBKEY:?Set JENKINS_AGENT_SSH_PUBKEY in .env}
+    volumes:
+      - agent_node_work:/home/jenkins/agent
+      - npm_cache:/home/jenkins/.npm
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:-0}"
+    networks:
+      - jenkins-net
+
+volumes:
+  jenkins_home:
+  agent_java_work:
+  agent_python_work:
+  agent_node_work:
+  maven_repo:
+  pip_cache:
+  npm_cache:
+
+networks:
+  jenkins-net:
+    driver: bridge
