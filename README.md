@@ -12,6 +12,9 @@ AI-COMPUTE-PLATFORMS/
 ├── 08_AI Compute Platforms, Applications & Trends.txt # Full module syllabus (Sessions 1–26)
 ├── System_Config_and_Low_End_Software_Guide.md        # PC specs & lightweight software guide
 ├── AI_Compute_Platforms_Days1_to_5_Study_Guide.html   # Interactive Days 1–5 study guide
+├── AI_Compute_Platforms_Full_Summary.pdf              # Full course summary PDF
+├── AI_Compute_Platforms_Roadmap_and_Full_Guide.pdf    # Course roadmap & full guide PDF
+├── Lab_Exam_Commands_and_Troubleshooting_Guide.pdf    # Lab exam commands & error fixes PDF
 ├── README.md                                          # Project overview & folder structure
 ├── day-1/
 │   ├── Apache Spark Architecture Overview.png         # Spark Core architecture overview diagram
@@ -126,7 +129,18 @@ AI-COMPUTE-PLATFORMS/
 │   ├── CAPSTONE_PROJECT.pdf                           # SmartChurn AI Capstone specification
 │   ├── lab-setup/                                     # Jenkins controller + Java/Python/Node agents Compose
 │   └── smartchurn-ai/                                 # Full low-config React + FastAPI + Kafka + Spark + Jenkinsfile
-└── day-13/
-    └── Self-study/                                    # Kubernetes Minikube tutorial & lab guide PDFs
+├── day-13/
+│   └── Self-study/                                    # Kubernetes Minikube tutorial & lab guide PDFs
+├── day-14/
+│   └── Self-Study/                                    # AWS EC2, Lambda+S3 pre-signed upload & Day 14 PDFs
+├── day-15/
+│   └── cloud-compute-pricing-deployment-ai-ml.pdf     # Cloud compute pricing & AI/ML deployment PDF
+└── Mock-QPs/
+    ├── Lab_Exam_Mock_1.pdf                            # Mock Exam Paper 1 (FastAPI, Spark, Git, Docker)
+    ├── Lab_Exam_Mock_2.pdf                            # Mock Exam Paper 2 (Spark SQL, Compose, FastAPI, Git)
+    ├── setup-guide.pdf                                # Offline exam environment setup & smoke checks
+    ├── Mock_Exam_Solutions_Guide.md                   # Step-by-step solutions, commands & error guide
+    ├── lab-exam-mock1/                                # Ready-to-run solution files for Mock 1 (q1–q4)
+    └── lab-exam-mock2/                                # Ready-to-run solution files for Mock 2 (q1–q4)
 ```
 
