@@ -1,14 +1,14 @@
-FROM apache/spark:4.3.0-python3
+FROM python:3.12-slim
 
-USER root
 WORKDIR /app
 COPY requirements.txt .
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends libopenblas0 && \
+    apt-get install -y --no-install-recommends openjdk-21-jre-headless libopenblas0 && \
     rm -rf /var/lib/apt/lists/* && \
     pip install --no-cache-dir -r requirements.txt
 
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+
 COPY . .
-USER spark
 
 CMD ["python3", "trainer.py"]

@@ -1,0 +1,9 @@
+req_id,endpoint,status_code,latency_ms
+1,/health,200,12
+2,/predict,200,85
+3,/predict,500,240
+4,/metrics,200,30
+5,/predict,200,95
+6,/health,200,10
+7,/metrics,404,15
+8,/predict,200,90

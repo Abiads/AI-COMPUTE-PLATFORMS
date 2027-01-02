@@ -74,7 +74,20 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "Segoe UI, sans-serif", maxWidth: 960, margin: "24px auto", padding: 16 }}>
-      <h1>SmartChurn AI — Distributed ML Platform</h1>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 16 }}>
+        <h1 style={{ margin: 0 }}>SmartChurn AI — Distributed ML Platform</h1>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid #cbd5e1", borderRadius: 10, padding: "8px 14px", background: "#f8fafc" }}>
+          <img
+            src="/mentor.jpg"
+            alt="Project Mentor"
+            style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover", border: "2px solid #94a3b8" }}
+          />
+          <div>
+            <div style={{ fontSize: 12, color: "#64748b", fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5 }}>Mentor</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "#0f172a" }}>Project Mentor</div>
+          </div>
+        </div>
+      </div>
 
       <section style={{ border: "1px solid #cbd5e1", borderRadius: 8, padding: 16, marginBottom: 16 }}>
         <h2>1. Dataset &amp; Training Configuration</h2>

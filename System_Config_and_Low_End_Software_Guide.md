@@ -13,15 +13,15 @@
 | **CPU** | 11th Gen Intel Core i3-1115G4 @ 3.00 GHz (2 Cores / 4 Threads) | Dual-core CPU — avoid running multiple heavy services simultaneously |
 | **RAM** | **15.65 GB Total** (`4.91 GB` Free at check time) | Sufficient for **one lab stack at a time** if browser/background apps are closed |
 | **GPU** | Intel UHD Graphics (`0.12 GB` reported VRAM) | Integrated GPU only (no NVIDIA CUDA) — use CPU PyTorch or Google Colab |
-| **Drive `C:`** | **65.37 GB Free** (`214.40 GB` Used) | Includes WSL `Ubuntu-24.04` JDK 21, `~/.venv`, and Docker images |
-| **Drive `D:`** | **94.96 GB Free** (`100.35 GB` Used) | **Recommended** — stores repo, `.venv`s (including `day-9\Examples\.venv`), and Day 5–10 data |
+| **Drive `C:`** | **77.78 GB Free** (`201.99 GB` Used) | Cleaned Clipchamp (`9.84 GB`), Docker data (`7.126 GB`), and WSL `Ubuntu-24.04` |
+| **Drive `D:`** | **95.01 GB Free** (`100.30 GB` Used) | Stores repo source, assignments, and PDFs (`.venv`s removed) |
 
 ### Already Installed Tools
-- **Python:** `C:\Python313\python.exe` + `D:\ai-compute-labs\.venv` (PySpark `4.3.0`, `uv`) + `day-9\Examples\.venv` (minimal `fastapi 0.168.5`, `starlette 1.11.2`, `pydantic 2.14.4`, `uvicorn 0.58.0`) + WSL `~/.venv` (`pyspark 4.3.0`, `pandas 3.1.2`, `pyarrow 26.0.1`, `kafka-python-ng 2.2.3`)
-- **Java:** Windows Java 22 (`javapath\java.exe`) + WSL OpenJDK `21.0.13.1` (`JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`)
+- **Python:** `C:\Python313\python.exe` (lab `.venv`s removed on 2027-01-01)
+- **Java:** Windows Java 22 (`javapath\java.exe`)
 - **Git:** `C:\Program Files\Git\cmd\git.exe` + `push_all.ps1` (syncs `origin` + `abiads` via `C:\Users\conne\.git-credentials`)
-- **WSL 2:** `Ubuntu-24.04` (default, user `conne` in `docker` group) + `docker-desktop` (`C:\Users\conne\.wslconfig` capped at `4GB` RAM / `2` CPUs / `2GB` swap)
-- **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (`overlayfs`) — `cdac-day10-spark:4.3.0-python3` (with `libopenblas0`), `cdac-spark-kafka:4.3.0-python3`, `cdac-spark:4.3.0-python3`, `mysql:8`, `apache/kafka:3.9.0`, `provectuslabs/kafka-ui:latest`, `nginx:alpine` (`5.746 GB` total across `7` images; `1.977 GB` reclaimable)
+- **WSL 2:** `docker-desktop` only (`Ubuntu-24.04` unregistered on 2027-01-01; `C:\Users\conne\.wslconfig` capped at `4GB` RAM / `2` CPUs / `2GB` swap)
+- **Docker:** Docker Desktop `4.103.0` / Engine `29.10.2` (stopped; all containers, images, volumes, and build cache pruned)
 
 ---
 
@@ -104,3 +104,4 @@ Install only these on **`D:\`** (plus lightweight CLIs) to cover **all 26 sessio
 | **2026-12-26** | Created minimal `day-9/Examples/.venv` on `D:\` (`pip install --no-cache-dir fastapi uvicorn` without `[standard]` extras: 15 packages total — `fastapi 0.168.5`, `starlette 1.11.2`, `pydantic 2.14.4`, `pydantic_core 2.50.5`, `uvicorn 0.58.0`); added `requirements.txt` & `ex01_hello_fastapi.py` | `C:` **`39.30 GB` free** (`240.47 GB` used); `D:` **`95.31 GB` free** (`100.00 GB` used); zero bloat on `C:` |
 | **2026-12-28** | Extracted `day-10-resources.zip` into `day-10/workspace/` (removed `__MACOSX`); tuned `day-10/workspace/Dockerfile` (`FROM apache/spark:4.3.0-python3` + `numpy`, `pandas`, `pyarrow` instead of missing `cdac-spark-mllib`), `docker-compose.yaml` (`1` core / `512m` worker), and `submit.sh` (LF, `--executor-memory 512m --total-executor-cores 1`, `shared/log4j2.properties`) with no extra host `venv` | `C:` **`39.78 GB` free** (`239.99 GB` used); `D:` **`95.31 GB` free** (`100.00 GB` used); Docker: `5.667 GB` images (`7`), `5.792 MB` containers, `228.9 MB` volumes, `3.383 GB` build cache |
 | **2026-12-29** | Added `libopenblas0` to `cdac-day10-spark:4.3.0-python3` (fixes `libblas.so.3` warning), completed Day 10 churn `PipelineModel` (`models/churn_pipeline`) & Day 10 Assignment (`assignment_student_performance.py`, `student_performance_model`, `test_predictions` CSV), created `Lab_Exam_Commands_and_Troubleshooting_Guide.pdf`, and deleted `day-10-resources.zip` | `C:` **`65.37 GB` free** (`214.40 GB` used); `D:` **`94.96 GB` free** (`100.35 GB` used); Docker: `5.746 GB` images (`7`, `1.977 GB` reclaimable), `1.724 MB` containers, `228.9 MB` volumes, `3.86 GB` build cache |
+| **2027-01-01** | Full environment cleanup: cleared Clipchamp `EBWebView` (`9.84 GB`), pruned all Docker containers (`3`), volumes (`24`), images (`7`), and build cache (`7.126 GB` reclaimed), unregistered WSL `Ubuntu-24.04` (removed JDK 21 + `~/.venv`), and deleted `D:\ai-compute-labs\.venv` & `day-9\Examples\.venv` | `C:` **`77.78 GB` free** (`201.99 GB` used); `D:` **`95.01 GB` free** (`100.30 GB` used); Docker `0B` active/cached |

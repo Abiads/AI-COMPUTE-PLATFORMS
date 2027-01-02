@@ -1,0 +1,6 @@
+product_id,product_name,category,unit_price
+P1,Laptop,Electronics,900.00
+P2,Mouse,Electronics,25.00
+P3,Desk Chair,Furniture,180.00
+P4,Notebook,Stationery,5.00
+P5,Monitor,Electronics,300.00

@@ -1,0 +1,2 @@
+BATCH_SIZE = 32
+MODEL_NAME = "churn-v1"

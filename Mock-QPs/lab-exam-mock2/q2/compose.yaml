@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mock-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "MockPass#123"
+      MYSQL_DATABASE: "mockdb"
+    volumes:
+      - mock_db_vol:/var/lib/mysql
+    networks:
+      - mock-net
+
+  web:
+    image: nginx:alpine
+    container_name: mock-web
+    ports:
+      - "8088:80"
+    depends_on:
+      - db
+    networks:
+      - mock-net
+
+volumes:
+  mock_db_vol: {}
+
+networks:
+  mock-net:
+    driver: bridge
